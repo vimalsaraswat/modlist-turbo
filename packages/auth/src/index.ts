@@ -13,6 +13,9 @@ export function initAuth(options: {
 
   discordClientId: string;
   discordClientSecret: string;
+
+  googleClientId: string;
+  googleClientSecret: string;
 }) {
   const config = {
     database: drizzleAdapter(db, {
@@ -30,14 +33,22 @@ export function initAuth(options: {
       }),
       expo(),
     ],
+    emailAndPassword: {
+      enabled: true,
+    },
     socialProviders: {
       discord: {
         clientId: options.discordClientId,
         clientSecret: options.discordClientSecret,
         redirectURI: `${options.productionUrl}/api/auth/callback/discord`,
       },
+      google: {
+        clientId: options.googleClientId,
+        clientSecret: options.googleClientSecret,
+        redirectURI: `${options.productionUrl}/api/auth/callback/google`,
+      },
     },
-    trustedOrigins: ["expo://"],
+    trustedOrigins: ["modlist://"],
   } satisfies BetterAuthOptions;
 
   return betterAuth(config);
